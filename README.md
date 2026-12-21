@@ -55,4 +55,8 @@ Husk også å teste med tastatur (Tab, Enter, Esc) og en skjermleser. Det kan ik
 
 ## Delingsforhåndsvisning
 
-Når noen deler en lenke til siden, viser sosiale medier bildet `src/assets/og.png` (1200 × 630 piksler), tittelen og beskrivelsen (`description` øverst i hver side). Nettadressen står som `url` i `src/_data/site.json`. Den må stemme med adressen siden faktisk ligger på, ellers vises ikke bildet.
+Når noen deler en lenke til siden, viser sosiale medier bildet `src/assets/og.png` (1200 × 630 piksler), tittelen og beskrivelsen (`description` øverst i hver side). Nettadressen står som `url` i `src/_data/site.json`, og er nå GitHub Pages-adressen. Bytt den til demokratiloftet.no når siden flyttes dit. Den må stemme med adressen siden faktisk ligger på, ellers vises ikke bildet.
+
+## Publisering
+
+Siden publiseres automatisk med GitHub Pages hver gang noe legges på `main` (se `.github/workflows/pages.yml`). Adressen er https://devottaenzo.github.io/demokratiloftet-nettside/
