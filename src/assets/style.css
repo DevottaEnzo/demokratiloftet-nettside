@@ -344,3 +344,4 @@ h3.sub{font-size:clamp(26px,3vw,36px);line-height:1.1}
 .wip-close{flex:none;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:6px;background:transparent;color:#16243d;font-size:26px;line-height:1;cursor:pointer}
 .wip-close:hover{background:#0000001a}
 .wip-close:focus-visible{outline:3px solid #16243d;outline-offset:1px}
+.more.plain{font-weight:400;max-width:70ch;color:var(--mut)}.more.plain a{font-weight:700}

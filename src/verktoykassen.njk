@@ -2,20 +2,39 @@
 layout: base.njk
 title: Verktøykassen
 permalink: verktoykassen.html
-description: Alle byggeklossene i Demokratiløftets verktøykasse, fra felles tjenester til åpne standarder.
+description: Hva verktøykassen er, byggeklossene i den og tidslinjen fra forprosjekt til varig drift.
 ---
 <section class="band page-head">
   <div class="wrap">
-    <h1>Byggeklossene vi jobber med</h1>
-    <p class="lede">Hver kloss løser én oppgave og kan brukes alene eller sammen med de andre. Alt er åpen kildekode.</p>
+    <h1>Verktøykassen</h1>
+    <p class="lede">Verktøykassen er en samling åpne digitale byggeklosser. Organisasjoner kan ta dem i bruk eller bygge videre på dem for å nå medlemmer, brukere og kunder på egne premisser.</p>
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band soft" id="hva">
   <div class="wrap">
+    <div class="head">
+      <div><h2>Hva er verktøykassen?</h2></div>
+      <p class="lede">Byggeklossene er deler som apper og nettsider trenger, som innlogging, verifisering, grupper og innlegg. Hver kloss løser én oppgave og kan brukes alene eller sammen med de andre.</p>
+    </div>
+    <div class="three">
+      <div><b>Tilpasset norske forhold</b><p>Byggeklossene tilpasses norsk språk, norsk lov og norske registre som Brønnøysundregistrene. De bygger på åpne europeiske teknologier og AT Protocol.</p></div>
+      <div><b>Åpen kildekode</b><p>All kode er åpen og dokumentert, etter standarden for digitale fellesgoder. Alle kan se hvordan det virker, bruke det og bidra tilbake.</p></div>
+      <div><b>Rettigheter som virker</b><p>Byggeklossene gjør det enklere å oppfylle det loven allerede sier, som retten til å ta med seg dataene sine og bytte app uten å miste fellesskapet.</p></div>
+    </div>
+    <p class="more plain">Forprosjektet i 2026 lager byggeklossene. I hovedprosjektet bruker vi dem til å bygge et sosialt nettverk og en gruppeapp, og andre kan bygge egne tjenester med dem. <a href="utviklere.html">Les hvordan du tar dem i bruk</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="byggeklossene">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Byggeklossene</h2></div>
+      <p class="lede">Dette er klossene vi jobber med nå. Klikk på en kloss for å se koden på GitHub.</p>
+    </div>
     {%- for g in blocks %}
     <div class="group">
-      <h2>{{ g.name }} <small>{{ g.sub }}</small></h2>
+      <h3>{{ g.name }} <small>{{ g.sub }}</small></h3>
       <div class="grid">
         {%- for b in g.items %}
         {%- set href = b.url or ("https://github.com/Demokratiloftet/" + b.repo if b.repo) %}
@@ -27,5 +46,15 @@ description: Alle byggeklossene i Demokratiløftets verktøykasse, fra felles tj
       </div>
     </div>
     {%- endfor %}
+  </div>
+</section>
+
+<section class="band soft" id="tidslinje">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Tidslinje</h2></div>
+      <p class="lede">Fra byggeklosser til tjenester folk bruker.</p>
+    </div>
+    {% include "tidslinje.njk" %}
   </div>
 </section>

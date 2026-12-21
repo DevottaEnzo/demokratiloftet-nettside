@@ -24,6 +24,7 @@ Innholdet i `dist/` er vanlige HTML-filer. De kan åpnes direkte i nettleseren e
 | Ofte stilte spørsmål | `src/_data/faq.json` |
 | Felles oppsett for alle sider (hode, meny, bunntekst) | `src/_includes/base.njk` |
 | De to app-kortene (sosialt nettverk og grupper) | `src/_includes/apps.njk` |
+| Tidslinjen (vises både på forsiden og på Verktøykassen-siden) | `src/_includes/tidslinje.njk` |
 | Farger, skrift og utseende | `src/assets/style.css` |
 | Teksten på en side | `src/index.njk`, `verktoykassen.njk`, `utviklere.njk`, `bli-med.njk` (med «Støtt arbeidet» nederst), `om.njk` |
 
