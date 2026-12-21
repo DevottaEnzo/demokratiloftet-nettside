@@ -345,3 +345,6 @@ h3.sub{font-size:clamp(26px,3vw,36px);line-height:1.1}
 .wip-close:hover{background:#0000001a}
 .wip-close:focus-visible{outline:3px solid #16243d;outline-offset:1px}
 .more.plain{font-weight:400;max-width:70ch;color:var(--mut)}.more.plain a{font-weight:700}
+.built{margin-top:48px}
+.built>div{border-top-color:var(--sun)}
+.built b{color:#fff}.built p{color:#c5cee0}.built a{color:#fff;font-weight:700}
