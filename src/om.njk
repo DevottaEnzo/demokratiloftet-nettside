@@ -1,0 +1,65 @@
+---
+layout: base.njk
+title: Om
+permalink: om.html
+description: Om Demokratiløftet, deltakerne, omtale i media og ofte stilte spørsmål.
+---
+<section class="band page-head">
+  <div class="wrap">
+    <h1>Om Demokratiløftet</h1>
+    <p class="lede">«Løftet» har to betydninger. Vi vil løfte demokratiet, og vi lover å samarbeide om teknologi som støtter det. Prosjektet startet i september 2026 under Fritt Ords program for ytringsfrihet og teknologi.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="prin">
+      <div><b>Åpen kildekode</b><p>All kode er fri og godt dokumentert, og følger Digital Public Goods-standarden.</p></div>
+      <div><b>Gjenbruk</b><p>Det som lages for én organisasjon, skal kunne brukes av mange andre.</p></div>
+      <div><b>Bidrag tilbake</b><p>De som bruker verktøykassen, er med på å drifte og utvikle den videre.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="media">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>I media</h2></div>
+      <p class="lede">Saker og arrangementer der Demokratiløftet er omtalt eller deltar.</p>
+    </div>
+    <div class="press">
+      {%- for m in media %}
+      <a href="{{ m.url }}"><span class="pd">{{ m.date }}</span><span class="pb"><small>{{ m.source }}</small><b>{{ m.title }}</b><span>{{ m.summary }}</span></span></a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Ofte stilte spørsmål</h2></div>
+      <p class="lede">Finner du ikke svaret? Se <a href="https://dok.demokratiloftet.no/">dokumentasjonen</a>.</p>
+    </div>
+    <div class="qa">
+      {%- for item in faq %}
+      <details><summary>{{ item.q }}</summary><p>{{ item.a | safe }}</p></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band" id="deltakere">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Deltakere</h2></div>
+      <p class="lede">Demokratiløftet ble igangsatt september 2026 av representanter fra sekretariatet for Alliansen for digitale fellesgoder (DPGA), Stiftelsen Fritt Ord, Norges idrettsforbund (NIF), og SimulaMet AI Safety Department. Digitaliseringsdirektoratet bidrar med koordinering mot eksisterende initiativer og løsninger i regi av offentlig sektor.</p>
+    </div>
+{% include "logos.njk" %}
+    <div class="three roles">
+      <div><b>Teknologiledelse</b><p>Utvikling og innledende drift av den digitale verktøykassen ledes av Devotta, som har lang erfaring med det globale digitale fellesgodet DHIS2.</p></div>
+      <div><b>Koordinering</b><p>Representanter for DPGA-sekretariatet, Stiftelsen Fritt Ord, Norges idrettsforbund (NIF), SimulaMet AI Safety Department og Digitaliseringsdirektoratet deltar i en styringsgruppe for initiativet, som møtes månedlig.</p></div>
+      <div><b>Finansiering</b><p>2026: Finansiering av forprosjekt fra Stiftelsen Fritt Ord (3 MNOK).</p></div>
+    </div>
+  </div>
+</section>

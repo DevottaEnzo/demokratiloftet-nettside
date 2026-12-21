@@ -1,0 +1,146 @@
+[
+  {
+    "name": "Felles tjenester",
+    "sub": "Verifisering, moderering og innhold som apper kobler seg på",
+    "items": [
+      {
+        "name": "Verifiserte organisasjoner",
+        "desc": "Viser at en konto faktisk tilhører organisasjonen, sjekket mot Brønnøysundregistrene.",
+        "repo": "atproto-org-verifier",
+        "tech": "Verifisering av organisasjoner mot Brønnøysundregistrene og AT Protocol.",
+        "license": "MIT"
+      },
+      {
+        "name": "Bekreftelser",
+        "desc": "Lar en organisasjon bekrefte at noen er medlem, trener eller leder.",
+        "repo": "atproto-attestations",
+        "tech": "Signerte bekreftelser, avgrenset autorisasjon, tilbaketrekking og en uavhengig verifikator.",
+        "license": "MIT"
+      },
+      {
+        "name": "Roller",
+        "desc": "Gir de riktige personene tilgang til de riktige tingene.",
+        "repo": "atproto-roles-client",
+        "tech": "hasRole() på serveren eller i nettleseren. Gjør verifiserte bekreftelser og space-data om til roller.",
+        "license": "MIT"
+      },
+      {
+        "name": "Grupper",
+        "desc": "Åpne og lukkede grupper med medlemmer og invitasjoner.",
+        "repo": "atproto-groups",
+        "tech": "Medlemsregistre, invitasjoner og DPoP-sesjoner for åpne og lukkede grupper.",
+        "license": "MIT"
+      },
+      {
+        "name": "Innlegg",
+        "desc": "Tekst og bilder til oppslagstavler og kunngjøringer.",
+        "repo": "atproto-posts",
+        "tech": "Tekst- og bildeinnlegg. Grunnlag for oppslagstavler, kunngjøringer og forfatterkanaler.",
+        "license": "MIT"
+      },
+      {
+        "name": "Varsler",
+        "desc": "Gir beskjed når noe nytt skjer.",
+        "repo": "atproto-notifications",
+        "tech": "Domeneuavhengige uleste-merker og varsler.",
+        "license": "MIT"
+      },
+      {
+        "name": "Praktisk info",
+        "desc": "Informasjon om et sted eller arrangement, tilpasset hver rolle.",
+        "repo": "atproto-info",
+        "tech": "Strukturerte fakta om et sted eller arrangement, med rollebasert synlighet.",
+        "license": "MIT"
+      },
+      {
+        "name": "KI-støttet moderering",
+        "desc": "Moderering etter norsk lov, der organisasjoner kan legge til egne prinsipper.",
+        "soon": true
+      }
+    ]
+  },
+  {
+    "name": "Infrastruktur",
+    "sub": "Identitet, drift og lagring",
+    "items": [
+      {
+        "name": "Innlogging",
+        "desc": "Logg inn med kontoen du allerede har i Atmosphere.",
+        "repo": "atproto-identity",
+        "tech": "Gjenbrukbare serverpakker for AT Protocol OAuth, OIDC og kobling av kontoer.",
+        "license": "MIT"
+      },
+      {
+        "name": "Bilder og filer",
+        "desc": "Viser bilder og filer trygt i nettleseren.",
+        "repo": "atproto-blob-proxy",
+        "tech": "Serverer blobs til nettleseren uten å eksponere PDS-en.",
+        "license": "MIT"
+      },
+      {
+        "name": "Drift",
+        "desc": "Oppsett for å kjøre tjenestene på europeisk infrastruktur.",
+        "repo": "server-infrastructure",
+        "tech": "Infrastruktur-overlays for Eurosky med faste containerbilder.",
+        "license": "MIT"
+      },
+      {
+        "name": "Dataportabilitet",
+        "desc": "Bytt app uten å miste fellesskapet eller dataene dine.",
+        "soon": true
+      }
+    ]
+  },
+  {
+    "name": "Åpne standarder",
+    "sub": "Felles regler alt bygger på",
+    "items": [
+      {
+        "name": "AT Protocol",
+        "desc": "Den åpne protokollen bak Atmosphere.",
+        "url": "https://atproto.com/"
+      },
+      {
+        "name": "DID og handles",
+        "desc": "Varig identitet, og eget domene som brukernavn.",
+        "url": "https://atproto.com/specs/did"
+      },
+      {
+        "name": "AT Protocol Spaces",
+        "desc": "Private rom for lukkede grupper."
+      }
+    ]
+  },
+  {
+    "name": "For utviklere",
+    "sub": "Kom raskt i gang",
+    "items": [
+      {
+        "name": "Startmal",
+        "desc": "En ferdig mal for å lage en ny app.",
+        "repo": "atproto-starter",
+        "tech": "Mal i React og TypeScript med utviklingsoppsett, produksjonsbygg og Docker.",
+        "license": "MIT"
+      },
+      {
+        "name": "Klient",
+        "desc": "Enkel kobling mot AT Protocol fra serveren.",
+        "repo": "atproto-client",
+        "tech": "Tynn klient for serveren: DPoP, sesjoner og generisk RPC.",
+        "license": "MIT"
+      },
+      {
+        "name": "Sandkasse",
+        "desc": "Et trygt lokalt testmiljø.",
+        "repo": "atproto-sandbox",
+        "tech": "Isolert PDS og PLC på 127.0.0.1 med syntetiske kontoer, for lokal utvikling.",
+        "license": "MIT"
+      },
+      {
+        "name": "Veiledninger",
+        "desc": "Korte, praktiske veiledninger på norsk.",
+        "url": "https://dok.demokratiloftet.no/"
+      }
+    ]
+  }
+]

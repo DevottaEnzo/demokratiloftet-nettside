@@ -1,0 +1,5 @@
+<div class="logos">
+  {%- for p in partners %}
+  <a href="{{ p.url }}"><img src="assets/logos/{{ p.logo }}" alt="{{ p.name }}"{% if p.invert %} class="inv"{% endif %}><span class="tip" aria-hidden="true"><b>{{ p.name }}</b>{{ p.role }}</span></a>
+  {%- endfor %}
+</div>

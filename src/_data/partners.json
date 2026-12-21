@@ -1,0 +1,8 @@
+[
+  { "name": "Stiftelsen Fritt Ord", "logo": "frittord.svg", "url": "https://frittord.no/", "role": "Tok initiativ til Demokratiløftet, finansierer forprosjektet og sitter i styringsgruppen." },
+  { "name": "Digital Public Goods Alliance", "logo": "dpga.svg", "invert": true, "url": "https://www.digitalpublicgoods.net/", "role": "Sekretariatet for Alliansen for digitale fellesgoder. Med på å starte prosjektet og sitter i styringsgruppen." },
+  { "name": "Norges idrettsforbund", "logo": "nif.svg", "invert": true, "url": "https://www.idrettsforbundet.no/", "role": "Med på å starte prosjektet og sitter i styringsgruppen." },
+  { "name": "SimulaMet", "logo": "simula.svg", "url": "https://www.simulamet.no/", "role": "SimulaMet AI Safety Department. Med på å starte prosjektet og sitter i styringsgruppen." },
+  { "name": "Digitaliseringsdirektoratet", "logo": "digdir.svg", "url": "https://www.digdir.no/", "role": "Koordinerer mot eksisterende initiativer og løsninger i offentlig sektor, og sitter i styringsgruppen." },
+  { "name": "Devotta", "logo": "devotta.svg", "url": "https://devotta.no/", "role": "Leder utvikling og innledende drift av verktøykassen, med lang erfaring fra det globale digitale fellesgodet DHIS2." }
+]

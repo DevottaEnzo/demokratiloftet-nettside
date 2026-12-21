@@ -1,0 +1,56 @@
+{
+  "name": "Demokratiløftet",
+  "nav": [
+    {
+      "label": "Verktøykassen",
+      "href": "verktoykassen.html"
+    },
+    {
+      "label": "For utviklere",
+      "href": "utviklere.html"
+    },
+    {
+      "label": "Bli med",
+      "href": "bli-med.html"
+    },
+    {
+      "label": "Om",
+      "href": "om.html"
+    }
+  ],
+  "cta": {
+    "label": "Meld interesse",
+    "href": "bli-med.html#meld-interesse"
+  },
+  "resources": [
+    {
+      "label": "Dokumentasjon",
+      "href": "https://dok.demokratiloftet.no/"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/Demokratiloftet"
+    },
+    {
+      "label": "Prosjektet hos Fritt Ord",
+      "href": "https://frittord.no/nb/prosjekter/ytringsfrihet-og-teknologi/demokratiloftet"
+    },
+    {
+      "label": "European Social Stack",
+      "href": "https://european.social/"
+    }
+  ],
+  "contact": {
+    "email": "kontakt@demokratiloftet.no",
+    "social": {
+      "label": "Følg oss på MU",
+      "href": "https://mu.social/profile/demokratiloftet.no",
+      "handle": "@demokratiloftet.no"
+    }
+  },
+  "url": "https://demokratiloftet.no",
+  "shareImage": {
+    "src": "assets/og.png",
+    "alt": "Demokratiløftet: Verktøykassen for en friere digital offentlighet"
+  }
+}

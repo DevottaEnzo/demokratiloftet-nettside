@@ -1,0 +1,124 @@
+---
+layout: base.njk
+title: For utviklere
+permalink: utviklere.html
+description: Arkitektur, pakker og hvordan du kommer i gang med Demokratiløftets verktøykasse på AT Protocol.
+---
+<section class="band page-head">
+  <div class="wrap">
+    <h1>For utviklere</h1>
+    <p class="lede">Hvordan verktøykassen er bygget, hvilke pakker som finnes, og hvordan du kjører den på din egen maskin. All kode ligger åpent på <a href="https://github.com/Demokratiloftet">GitHub</a>.</p>
+    <nav class="toc" aria-label="Innhold på siden">
+      <a href="#arkitektur">Arkitektur</a>
+      <a href="#kom-i-gang">Kom i gang</a>
+      <a href="#pakker">Pakker</a>
+      <a href="#prinsipper">Tekniske prinsipper</a>
+      <a href="#bidra">Bidra</a>
+    </nav>
+  </div>
+</section>
+
+<section class="band" id="arkitektur" style="padding-top:0">
+  <div class="wrap">
+    <h2>Arkitektur</h2>
+    <p class="lede">Verktøykassen ligger oppå AT Protocol. Data og identitet ligger i brukerens egen PDS, og appene henter dem derfra. Funksjoner som grupper og roller ligger i egne tjenester som flere apper kan bruke.</p>
+    <ol class="stack">
+      <li><b>Apper</b><span>Et sosialt nettverk og en gruppeapp, fra 2027</span></li>
+      <li><b>Felles tjenester</b><span>Organisasjonsverifisering, bekreftelser, roller, grupper, innlegg, varsler, praktisk info</span></li>
+      <li><b>Infrastruktur</b><span>Innlogging (OAuth, OIDC), klient (DPoP, sesjoner), blob-proxy, drift</span></li>
+      <li><b>AT Protocol</b><span>PDS for data, DID og PLC for identitet, Spaces for lukkede grupper</span></li>
+    </ol>
+    <dl class="terms">
+      <div><dt>PDS</dt><dd>Personal Data Server. Der brukerens poster og filer lagres. Kan byttes uten å miste identiteten.</dd></div>
+      <div><dt>DID og handle</dt><dd>Varig identitet, med et lesbart brukernavn som kan være ditt eget domene.</dd></div>
+      <div><dt>Lexicon</dt><dd>Skjemaet som beskriver en posttype, slik at flere apper kan lese de samme dataene.</dd></div>
+      <div><dt>Spaces</dt><dd>Private rom i AT Protocol, som lukkede grupper bygger på.</dd></div>
+      <div><dt>Bekreftelse</dt><dd>En signert påstand fra en organisasjon, for eksempel at noen er trener. Kan trekkes tilbake og sjekkes av hvem som helst.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band soft" id="kom-i-gang">
+  <div class="wrap">
+    <h2>Kom i gang</h2>
+    <p class="lede">Du trenger Docker med Compose, Git, Node.js 24.17 og pnpm 11.8. Sandkassen kjører bare på din egen maskin og bruker testkontoer, så du trenger ingen invitasjon eller egen konto. Første oppstart laster ned en del avhengigheter og kan ta litt tid.</p>
+    <div class="steps">
+      <div>
+        <h3><span>1</span> Start sandkassen</h3>
+        <p>En lokal PDS og PLC på 127.0.0.1, med tre testkontoer. Alt nullstilles ved omstart.</p>
+<pre tabindex="0"><code>git clone https://github.com/demokratiloftet/atproto-sandbox.git
+cd atproto-sandbox
+pnpm install --frozen-lockfile
+pnpm run build
+pnpm run up
+pnpm run verify</code></pre>
+      </div>
+      <div>
+        <h3><span>2</span> Lag en app fra startmalen</h3>
+        <p>React og TypeScript med utviklingsserver, produksjonsbygg og Docker. Koblet til sandkassen som standard.</p>
+<pre tabindex="0"><code>git clone https://github.com/demokratiloftet/atproto-starter.git min-app
+cd min-app
+pnpm install
+cp .env.example .env
+pnpm dev</code></pre>
+      </div>
+      <div>
+        <h3><span>3</span> Legg til byggeklosser</h3>
+        <p>Velg innlogging, grupper, roller eller innlegg fra pakkene under. Hver pakke har sin egen README med eksempler.</p>
+        <p class="more"><a href="#pakker">Se pakkene</a></p>
+      </div>
+    </div>
+    <p class="note">Bruk aldri ekte personopplysninger eller ekte passord i sandkassen.</p>
+  </div>
+</section>
+
+<section class="band" id="pakker">
+  <div class="wrap">
+    <h2>Pakker</h2>
+    <p class="lede">Pakkene er stort sett skrevet i TypeScript og ligger under organisasjonen Demokratiloftet på GitHub.</p>
+    {%- for g in blocks %}
+    {%- set repos = [] %}
+    {%- for b in g.items %}{% if b.repo %}{% set repos = (repos.push(b), repos) %}{% endif %}{% endfor %}
+    {%- if repos.length %}
+    <div class="group">
+      <h3>{{ g.name }}</h3>
+      <table class="repos">
+        <thead><tr><th>Repo</th><th>Hva den gjør</th><th>Lisens</th></tr></thead>
+        <tbody>
+        {%- for b in repos %}
+          <tr>
+            <td><a href="https://github.com/Demokratiloftet/{{ b.repo }}"><code>{{ b.repo }}</code></a></td>
+            <td>{{ b.tech }}</td>
+            <td>{{ b.license or "–" }}</td>
+          </tr>
+        {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    {%- endif %}
+    {%- endfor %}
+    <p class="note">Under arbeid i hovedprosjektet: KI-støttet moderering etter norsk lov, og dataportabilitet mellom apper.</p>
+  </div>
+</section>
+
+<section class="band soft" id="prinsipper">
+  <div class="wrap">
+    <h2>Tekniske prinsipper</h2>
+    <div class="cols">
+      <div><h3>Data hos brukeren</h3><p>Appene lagrer ikke brukerens innhold selv. Det ligger i brukerens PDS, så man kan bytte app uten å miste fellesskapet.</p></div>
+      <div><h3>Små, gjenbrukbare klosser</h3><p>Hver pakke løser én oppgave og kan brukes alene. Nye apper settes sammen av eksisterende klosser.</p></div>
+      <div><h3>Åpent og europeisk</h3><p>Koden er MIT-lisensiert, og driftsoppsettet er laget for europeisk infrastruktur.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="bidra">
+  <div class="wrap">
+    <h2>Bidra</h2>
+    <p class="lede">Rapporter feil og foreslå endringer direkte i det aktuelle repoet. Brukerhistoriene om hva sunne offentlige rom trenger, ligger i <a href="https://github.com/Demokratiloftet/User-stories">User-stories</a>.</p>
+    <p class="actions" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+      <a class="btn p" href="https://github.com/Demokratiloftet">Gå til GitHub</a>
+      <a class="btn s" href="https://dok.demokratiloftet.no/">Full dokumentasjon</a>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+---
+layout: base.njk
+title: Verktøykassen
+permalink: verktoykassen.html
+description: Alle byggeklossene i Demokratiløftets verktøykasse, fra felles tjenester til åpne standarder.
+---
+<section class="band page-head">
+  <div class="wrap">
+    <h1>Byggeklossene vi jobber med</h1>
+    <p class="lede">Hver kloss løser én oppgave og kan brukes alene eller sammen med de andre. Alt er åpen kildekode.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    {%- for g in blocks %}
+    <div class="group">
+      <h2>{{ g.name }} <small>{{ g.sub }}</small></h2>
+      <div class="grid">
+        {%- for b in g.items %}
+        {%- set href = b.url or ("https://github.com/Demokratiloftet/" + b.repo if b.repo) %}
+        {%- if href %}<a class="card{% if b.soon %} soon{% endif %}" href="{{ href }}">{% else %}<div class="card{% if b.soon %} soon{% endif %}">{% endif %}
+          <b>{{ b.name }}</b><p>{{ b.desc }}</p>
+          {%- if b.soon %}<span class="k">Kommer i hovedprosjektet</span>{% endif %}
+        {% if href %}</a>{% else %}</div>{% endif %}
+        {%- endfor %}
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+</section>

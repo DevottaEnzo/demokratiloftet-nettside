@@ -1,0 +1,11 @@
+[
+  { "q": "Hva er Demokratiløftet?", "a": "Et prosjekt under Stiftelsen Fritt Ords program for ytringsfrihet og teknologi, startet i september 2026. Vi tilpasser åpen teknologi til norske forhold og samler den i en verktøykasse, så det blir enklere å lage digitale møteplasser." },
+  { "q": "Hva er AT Protocol og Atmosphere?", "a": "AT Protocol er en åpen protokoll for sosiale nettverk. Atmosphere er det felles nettverket av apper og tjenester som bruker den, blant annet Bluesky og europeiske tjenester som Eurosky. Fordi alt bygger på samme protokoll, kan du bytte app uten å miste fellesskapet ditt." },
+  { "q": "Hvorfor AT Protocol og ikke ActivityPub?", "a": "AT Protocol, ActivityPub og Matrix har ulike, men overlappende styrker. Vi mener AT Protocol i dag har størst kraft til å bli viktig for den brede offentligheten. Vi støtter erklæringen om en europeisk sosial stack, og mye av arbeidet vil også komme de andre protokollene til gode." },
+  { "q": "Hvem kan bruke verktøykassen?", "a": "Den er laget for frivillige organisasjoner, idrettslag, offentlige virksomheter, medier og bedrifter, men alle kan bruke den. Byggeklossene kan brukes hver for seg eller sammen." },
+  { "q": "Hva koster det?", "a": "Koden er åpen kildekode og gratis å bruke, endre og dele. Drift av egne tjenester kan ha kostnader, avhengig av hvordan dere setter det opp." },
+  { "q": "Hvem eier dataene?", "a": "Det gjør brukerne. I Atmosphere er identiteten og innholdet ditt ikke låst til én app, og å kunne flytte alt til en annen app er et av målene i hovedprosjektet." },
+  { "q": "Hvordan blir organisasjonen min verifisert?", "a": "Organisasjoner kan verifiseres automatisk mot Brønnøysundregistrene, ved at domenet og navnet stemmer med registeret. <a href=\"https://dok.demokratiloftet.no/admin/hvordan-verifiseres-brreg\">Les veiledningen</a>." },
+  { "q": "Når kommer de nye appene?", "a": "Det offentlige sosiale nettverket og gruppeappen er en del av hovedprosjektet, og skal utvikles fra tidlig 2027." },
+  { "q": "Hvordan kan jeg bidra?", "a": "All kode ligger åpent på <a href=\"https://github.com/Demokratiloftet\">GitHub</a>. Du kan prøve byggeklossene, melde feil, foreslå forbedringer eller dele brukerhistorier om hva som skal til for sunne digitale fellesskap." }
+]
