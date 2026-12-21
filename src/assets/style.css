@@ -336,3 +336,11 @@ table.repos{width:100%;border-collapse:collapse;font-size:15.5px}
 h4{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.2;margin:0}
 .cols h4{margin-bottom:14px}
 h3.sub{font-size:clamp(26px,3vw,36px);line-height:1.1}
+
+/* banner: under arbeid */
+.wip{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);background:var(--sun);color:#16243d;font-size:15px;line-height:1.4}
+.wip p{flex:1;margin:0}
+.wip a{color:#16243d;font-weight:700}
+.wip-close{flex:none;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:6px;background:transparent;color:#16243d;font-size:26px;line-height:1;cursor:pointer}
+.wip-close:hover{background:#0000001a}
+.wip-close:focus-visible{outline:3px solid #16243d;outline-offset:1px}

@@ -25,6 +25,10 @@
 </head>
 <body>
 <a class="skip" href="#innhold">Hopp til hovedinnholdet</a>
+<div class="wip" id="wip" role="region" aria-label="Under arbeid">
+  <p><b>Under arbeid.</b> Teksten på siden er ikke godkjent ennå. Spørsmål? Skriv til <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p>
+  <button type="button" class="wip-close" aria-label="Lukk meldingen" hidden>&times;</button>
+</div>
 
 <header class="top">
   <div class="wrap">
@@ -67,6 +71,17 @@
   <p class="legal wrap">Innholdet er lisensiert under CC BY 4.0.</p>
 </footer>
 <script>
+(function () {
+  var wip = document.getElementById("wip"), close = wip && wip.querySelector(".wip-close");
+  if (!wip) return;
+  try { if (sessionStorage.getItem("wip-lukket")) { wip.remove(); return; } } catch (e) {}
+  close.hidden = false;
+  close.addEventListener("click", function () {
+    wip.remove();
+    try { sessionStorage.setItem("wip-lukket", "1"); } catch (e) {}
+    document.getElementById("innhold").focus();
+  });
+})();
 (function () {
   var btn = document.querySelector(".menu-btn"), nav = document.getElementById("hovedmeny");
   if (!btn || !nav) return;
